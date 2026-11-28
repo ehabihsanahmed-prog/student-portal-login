@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef3fa">
+  <meta name="description" content="A clean student portal login form demo.">
+  <title>Student Portal | Login</title>
+  <style>
+    :root{color-scheme:light;font-family:"Segoe UI",Arial,sans-serif;color:#20304b;background:#eef3fa;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;padding:32px 20px;display:grid;place-items:center;background:radial-gradient(circle at top left,#dce9ff,transparent 55%),linear-gradient(135deg,#f5f8fc,#e9eff8)}
+    .card{width:100%;max-width:440px;padding:38px;background:#fff;border:1px solid #e1e8f2;border-radius:24px;box-shadow:0 20px 60px #233b6314}
+    .logo{display:grid;place-items:center;width:52px;height:52px;margin-bottom:24px;border-radius:16px;background:#eaf0ff;color:#3459cf}
+    .logo svg{width:30px;height:30px}
+    .eyebrow{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:2px;color:#3459cf}
+    h1{margin:0 0 10px;font-size:32px;letter-spacing:-1px;line-height:1.2}
+    .intro{margin:0 0 30px;color:#62718a;line-height:1.6}
+    .field{margin-bottom:20px}
+    .field label{display:block;margin-bottom:8px;font-size:14px;font-weight:600}
+    .field input{width:100%;padding:14px;border:1px solid #cad4e3;border-radius:10px;background:#fbfcff;color:#20304b;font:inherit;transition:border-color .18s,box-shadow .18s}
+    input::placeholder{color:#7a879b}
+    .field input:focus-visible{border-color:#5578ed;outline:3px solid #5578ed30;outline-offset:2px}
+    .remember{display:flex;align-items:center;gap:9px;width:fit-content;margin:2px 0 26px;cursor:pointer;font-size:14px}
+    .remember input{width:17px;height:17px;margin:0;accent-color:#3459cf}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    button{padding:13px 16px;border:1px solid transparent;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+    button:active{transform:translateY(1px)}
+    .login{background:#3459cf;color:#fff}.login:hover{background:#2948ad}
+    .reset{border-color:#cad4e3;background:#fff;color:#43536d}.reset:hover{background:#f0f4fa}
+    button:focus-visible{outline:3px solid #5578ed99;outline-offset:3px}
+    .status{margin:18px 0 0;color:#245e43;font-size:14px;line-height:1.5}
+    .status:empty{display:none}
+    footer{margin-top:26px;padding-top:20px;border-top:1px solid #e8edf5;color:#66758c;font-size:12px;line-height:1.6;text-align:center}
+    @media(max-width:480px){.card{padding:28px 24px}h1{font-size:28px}body{padding:20px 16px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="page-title">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 4l10 5.5-10 5.5L2 9.5Z"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5M22 9.5V16"/></svg>
+    </div>
+    <p class="eyebrow">STUDENT PORTAL</p>
+    <h1 id="page-title">Welcome back.</h1>
+    <p class="intro">Enter your details to sign in to your account.</p>
+    <form id="login-form">
+      <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" placeholder="student@example.com" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+      <label class="remember" for="remember"><input type="checkbox" id="remember" name="remember" checked> <span>Remember Me</span></label>
+      <div class="actions"><button class="login" type="submit">Login</button><button class="reset" type="reset">Reset / Clear</button></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+    <footer>College project · HTML5 &amp; CSS<br>Demo form only. No account sign-in or details are saved.</footer>
+  </main>
+  <script>
+    const form=document.getElementById('login-form');
+    const status=document.getElementById('status');
+    form.addEventListener('submit',event=>{event.preventDefault();status.textContent='Demo only: the form is ready to connect to a sign-in service. No details were sent or saved.';});
+    form.addEventListener('reset',()=>{status.textContent='';});
+  </script>
+</body>
+</html>
